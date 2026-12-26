@@ -69,6 +69,7 @@ description: Курс по машинному обучению
 <figure>
   <img
     src="{{ '/assets/coffee.jpeg' | relative_url }}"
+    width="360"
   >
 </figure>
 
