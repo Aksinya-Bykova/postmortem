@@ -106,6 +106,7 @@ description: Курс по машинному обучению
 <figure>
   <img
     src="{{ '/assets/books.jpeg' | relative_url }}"
+    width="360"
   >
 </figure>
 
