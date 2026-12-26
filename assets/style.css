@@ -357,6 +357,10 @@ th {
   font-weight: 600;
 }
 
+table.table-compact {
+  width: auto;
+}
+
 
 /* =========================================================
    Images
