@@ -251,6 +251,27 @@ MATS
 
 Посмотреть состояние матриц можно с помощью магии `import code code.interact(local=locals())` - это стандартный отладочный инструмент, когда нужно разобраться, что происходит с входными данными на разных этапах в модели.
 
+Что установить
+- **Python 3.11 или 3.12**: [python.org/downloads](https://www.python.org/downloads/)
+  - Windows: при установке отметьте **Add Python to PATH**.
+- **NumPy** — единственная внешняя библиотека.
+- Модуль `code` уже входит в Python. Jupyter и VS Code не обязательны.
+
+Скачайте файл `transformer_decoder_sirius.py` и откройте терминал в папке, где он лежит.
+
+Windows
+
+```powershell
+py -m pip install numpy
+py transformer_decoder_sirius.py
+```
+macOS / Linux
+
+```
+python3 -m pip install numpy
+python3 transformer_decoder_sirius.py
+```
+
 Если вы по какой-то причине хотите работать в google colab, я еще ноутбук подготовила, хотя там не так удобно, гпт какой-то костыль придумал.
 
 # Безопасный агент
