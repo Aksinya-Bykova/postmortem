@@ -250,7 +250,7 @@ MATS, как писать резюме
 ## Минимум математики
 
 <details markdown="1">
-<summary>Короткая шпаргалка по математике для доски</summary>
+<summary>Cheat Sheet</summary>
 
 **Числа, векторы, матрицы**
 
