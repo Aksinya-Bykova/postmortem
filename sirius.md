@@ -431,14 +431,14 @@ $$
 <figure>
   <img
     src="{{ '/assets/line115.png' | relative_url }}"
-    alt="Фрагмент кода, начиная со строки 115"
   >
 </figure>
+
+Пример работы в интерактивной консоли:
 
 <figure>
   <img
     src="{{ '/assets/interactive-console.png' | relative_url }}"
-    alt="Пример просмотра переменных в интерактивной консоли"
   >
 </figure>
 
