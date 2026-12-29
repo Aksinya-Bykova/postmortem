@@ -62,21 +62,33 @@ def run_gpt2_mode(encoding, token_ids, tokens, token_labels, input_text):
         X = token_embeddings + position_embeddings
         X_norm1 = block.ln_1(X)
 
+        code.interact(local=locals(), banner="", exitmsg="")
+
+
         scores = (Q @ K.transpose(-2, -1)) / math.sqrt(head_dim)
         causal_mask = torch.tril(torch.ones(T, T, dtype=torch.bool))
         masked_scores = scores.masked_fill(~causal_mask, float("-inf"))
         A = outputs.attentions[0][0]
         A_from_scores = F.softmax(masked_scores, dim=-1)
         attention_context = A @ V
+
+        code.interact(local=locals(), banner="", exitmsg="")
+
         attention_context_concat = attention_context.transpose(0, 1).contiguous().view(T, d_model)
         attention_output = block.attn.c_proj(attention_context_concat)
         X_after_attention = X + attention_output
+
+        code.interact(local=locals(), banner="", exitmsg="")
+
 
         X_norm2 = block.ln_2(X_after_attention)
         ffn_pre_activation = block.mlp.c_fc(X_norm2)
         ffn_hidden = block.mlp.act(ffn_pre_activation)
         ffn_output = block.mlp.c_proj(ffn_hidden)
         X_block = X_after_attention + ffn_output
+
+        code.interact(local=locals(), banner="", exitmsg="")
+
         logits = outputs.logits[0, -1]
         probabilities = F.softmax(logits, dim=-1)
         top_probs, top_ids = torch.topk(probabilities, k=5)
@@ -95,7 +107,9 @@ def run_gpt2_mode(encoding, token_ids, tokens, token_labels, input_text):
     # print("First head Q:\n", Q[0])
     # print("First head attention weights:\n", A[0])
     print("Type exit() to leave the console.\n")
-    code.interact(local=locals(), banner="Pretrained GPT-2 state", exitmsg="")
+
+    code.interact(local=locals(), banner="", exitmsg="")
+
 
 
 if __name__ == "__main__":
@@ -125,7 +139,6 @@ if __name__ == "__main__":
         ln_2 = nn.LayerNorm(d_model, eps=1e-5)           # X_out = X_attn + FFN(Norm2(X_attn)) (3, 4)
         c_fc = nn.Linear(d_model, 4 * d_model)            # FFN d_model -> 4 * d_model
         mlp_c_proj = nn.Linear(4 * d_model, d_model)      # FFN 4 * d_model -> d_model
-        ln_f = nn.LayerNorm(d_model, eps=1e-5)
         lm_head = nn.Linear(d_model, vocab_size, bias=False)
 
         # toy samples
@@ -156,7 +169,7 @@ if __name__ == "__main__":
             wte.weight[token_ids] = token_vectors
             wpe.weight.zero_()
             wpe.weight[:T] = position_vectors
-            for norm in (ln_1, ln_2, ln_f):
+            for norm in (ln_1, ln_2):
                 norm.weight.fill_(1.0)
                 norm.bias.zero_()
             c_attn.weight.copy_(torch.cat((W_Q.T, W_K.T, W_V.T), dim=0))
@@ -176,22 +189,36 @@ if __name__ == "__main__":
             position_embeddings = wpe(positions)        # P (3, 4)
             X = token_embeddings + position_embeddings  # X output
             X_norm1 = ln_1(X)                           # Norm1(X)
+
+            # code.interact(local=locals())
+
             qkv = c_attn(X_norm1)
             Q, K, V = qkv.split(d_model, dim=-1)        # Q, K, V
+
+            # code.interact(local=locals())
+
             scores = (Q @ K.T) / math.sqrt(d_model)
             causal_mask = torch.tril(torch.ones(T, T, dtype=torch.bool))
             masked_scores = scores.masked_fill(~causal_mask, float("-inf")) # S_masked
             A = F.softmax(masked_scores, dim=-1)        # A
+
+            # code.interact(local=locals())
+
             attention_context = A @ V                   # Masked Attention
             attention_output = c_proj(attention_context) # mulltiply by W_o
             X_after_attention = X + attention_output    # residual connections
+
+            # code.interact(local=locals())
+
             X_norm2 = ln_2(X_after_attention)           # layer norm
             ffn_pre_activation = c_fc(X_norm2)          # W_1: d_model -> 4 * d_model
             ffn_hidden = F.relu(ffn_pre_activation)     # activation
             ffn_output = mlp_c_proj(ffn_hidden)         # W_2: 4 * d_model -> d_model
             X_block = X_after_attention + ffn_output    # X_out
-            X_final = ln_f(X_block)
-            last_hidden = X_final[-1]                   # last token embedding
+
+            # code.interact(local=locals())
+
+            last_hidden = X_block[-1]                   # last token embedding
             logits = lm_head(last_hidden)               # Z
             probabilities = F.softmax(logits, dim=-1)
             top_probs, top_ids = torch.topk(probabilities, k=5) # demonstrate
@@ -210,7 +237,9 @@ if __name__ == "__main__":
         # print("Q:\n", Q)
         # print("A:\n", A)
         print("Type exit() to leave the console.\n")
-        code.interact(local=locals(), banner="Board-mode decoder state", exitmsg="")
+
+        code.interact(local=locals(), banner="", exitmsg="")
+
 
     else:
         raise ValueError("MODE must be 'board' or 'gpt2'.")
