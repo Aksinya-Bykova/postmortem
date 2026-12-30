@@ -277,6 +277,22 @@ Note: это не базовая практика в ML и Data Science. Ест�
 **Линейная регрессия**
 
 
+<figure>
+  <img
+    src="{{ '/assets/Screenshot from 2026-12-30 05-58-12.png' | relative_url }}"
+    alt="Плоскость линейной регрессии, подобранная методом наименьших квадратов"
+  >
+  <figcaption>Линейная аппроксимация методом наименьших квадратов. Hastie, Tibshirani, Friedman, <a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a>, 2-е издание, рис. 3.1.</figcaption>
+</figure>
+
+<figure>
+  <img
+    src="{{ '/assets/Screenshot from 2026-12-30 06-01-23.png' | relative_url }}"
+    alt="Сравнение разделяющей границы SVM и логистической регрессии"
+  >
+  <figcaption>Синяя линия показывает разделяющую границу с максимальным зазором, красная — логистическую регрессию. Hastie, Tibshirani, Friedman, <a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a>, 2-е издание, рис. 4.16.</figcaption>
+</figure>
+
 Лосс функция - что это, какой-нибудь график
 
 Градиентный спуск
