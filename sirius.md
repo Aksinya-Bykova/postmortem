@@ -320,6 +320,14 @@ Note: это не базовая практика в ML и Data Science. Ест�
 
 **Дерево**
 
+<figure>
+  <img
+    src="{{ '/assets/Screenshot from 2026-12-30 06-06-54.png' | relative_url }}"
+    alt="Разбиение пространства признаков и соответствующее ему дерево решений"
+  >
+  <figcaption>Разбиение пространства признаков и соответствующее ему дерево решений (CART). Hastie, Tibshirani, Friedman, <a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a>, 2-е издание, рис. 9.2.</figcaption>
+</figure>
+
 **Бустинг** - см. раздел tree
 
 Лосс функция - что это, какой-нибудь график
