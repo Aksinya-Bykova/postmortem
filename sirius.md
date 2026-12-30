@@ -276,7 +276,6 @@ Note: это не базовая практика в ML и Data Science. Ест�
 
 **Линейная регрессия**
 
-
 <figure>
   <img
     src="{{ '/assets/Screenshot from 2026-12-30 05-58-12.png' | relative_url }}"
@@ -292,6 +291,10 @@ Note: это не базовая практика в ML и Data Science. Ест�
   >
   <figcaption>Синяя линия показывает разделяющую границу с максимальным зазором, красная — логистическую регрессию. Hastie, Tibshirani, Friedman, <a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a>, 2-е издание, рис. 4.16.</figcaption>
 </figure>
+
+**Дерево**
+
+**Бустинг** - см. раздел tree
 
 Лосс функция - что это, какой-нибудь график
 
