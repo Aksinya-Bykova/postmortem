@@ -256,6 +256,10 @@ Note: это не базовая практика в ML и Data Science. Ест�
 
 Как вообще превратить данные из реального мира в некую входную информацию, с которой сможет работать модель?
 
+Note: мы обсудим только supervised learning, поскольку у нас мало времени. На самом деле бывают unsupervised learning, reinforcement learning/
+
+Note: более академически точно про основы машинного обучения можно посмотреть [тут по ссылке](https://www.deeplearningbook.org/contents/ml.html). Для первого знакомства может быть жестковато.
+
 Сначала определяют **объект** — то, о чём нужно сделать предсказание: например, дом, заявку на кредит или транзакцию. Для каждого объекта собирают **признаки** (*features*): измеримые характеристики, которые доступны в момент принятия решения. В таблице один объект — одна строка, признак — один столбец. Модель получает не «дом» или «клиента» как таковых, а их формализованное описание.
 
 Допустим, мы хотим предсказывать цену дома или вероятность, что его продадут за месяц:
@@ -641,4 +645,6 @@ $$
 # Идеи для ресерча в будущих проектах
 * AI Village
 * J Lens: [статья](https://arxiv.org/html/2611.33304v1)
-* Representation Geometry and Alignment in Neural Nets: [lecture](https://www.youtube.com/live/D9AQ0Nw50RM?si=Vbr39KU8nzxDHrM-&t=13429)
+* Representation Geometry and Alignment in Neural Nets: [lecture](https://www.youtube.com/live/D9AQ0Nw50RM?si=Vbr39KU8nzxDHrM-&t=13429), https://web.stanford.edu/class/cs231a/course_notes/07-representation-learning.pdf, https://www.iro.umontreal.ca/~bengioy/talks/deep-learning-tutorial-2012.html, https://www.deeplearningbook.org/contents/representation.html, https://proceedings.mlr.press/v27/bengio12a/bengio12a.pdf
+https://clarelyle.com/posts/2026-09-07-continual.html
+
