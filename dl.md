@@ -197,21 +197,21 @@ $$
 
 1. Производная функции потерь по выходу модели:
 
-$$
-\frac{\partial \mathcal{L}}{\partial y^{(n)}}=-\frac{t^{(n)}}{y^{(n)}}+\frac{1-t^{(n)}}{1-y^{(n)}}=\frac{y^{(n)}-t^{(n)}}{y^{(n)}(1-y^{(n)})}
-$$
+    $$
+    \frac{\partial \mathcal{L}}{\partial y^{(n)}}=-\frac{t^{(n)}}{y^{(n)}}+\frac{1-t^{(n)}}{1-y^{(n)}}=\frac{y^{(n)}-t^{(n)}}{y^{(n)}(1-y^{(n)})}
+    $$
 
 2. Производная сигмоиды (одно из главных её удобств — она выражается через саму себя):
 
-$$
-\frac{\partial y^{(n)}}{\partial a^{(n)}}=\sigma (a^{(n)})\bigl(1-\sigma (a^{(n)})\bigr)=y^{(n)}(1-y^{(n)})
-$$
+    $$
+    \frac{\partial y^{(n)}}{\partial a^{(n)}}=\sigma (a^{(n)})\bigl(1-\sigma (a^{(n)})\bigr)=y^{(n)}(1-y^{(n)})
+    $$
 
 3. Производная линейной части по весам:
 
-$$
-\frac{\partial a^{(n)}}{\partial w}=\mathbf{x}^{(n)}
-$$
+    $$
+    \frac{\partial a^{(n)}}{\partial w}=\mathbf{x}^{(n)}
+    $$
 
 Теперь перемножаем все три части — знаменатель первой дроби и производная сигмоиды идеально сокращаются:
 
