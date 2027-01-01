@@ -119,6 +119,12 @@ Full batch, stochastic, Mini-Batch
 
 По сути нейросеть делает это:
 
+<figure>
+  <img
+    src="{{ '/assets/nn_as_linear.png' | relative_url }}"
+  >
+</figure>
+
 Эту идею я увидела в лекции Sarath Chandar на EEML 2026. Это потрясающая лекция, я иначе взглянула на привычные вещи, очень круто.
 
 Наконец, как происходит обучение нейросети целиком.
