@@ -25,6 +25,18 @@ title: Deep Learning
 
 До видеокарт графику делали на обычном процессоре, из-за чего картинка выглядела не очень красиво и страшно долго загружалась, даже при всех хакерских оптимизациях. Для примера того, как выглядела графика раньше, покажу клип "Dire Straits — «Money for Nothing» (1985)". На церемонии MTV Video Music Awards 1986 клип получил 11 номинаций и выиграл 2 главные награды. Сделать такую графику было страшно дорого.
 
+<figure>
+  <img
+    src="{{ '/assets/Screenshot from 2027-01-01 03-15-05.png' | relative_url }}"
+    alt="Полигональный персонаж из клипа Dire Straits — Money for Nothing"
+  >
+  <img
+    src="{{ '/assets/Screenshot from 2027-01-01 03-15-17.png' | relative_url }}"
+    alt="Полигональная комната из клипа Dire Straits — Money for Nothing"
+  >
+  <figcaption>Кадры из клипа Dire Straits — «Money for Nothing» (1985).</figcaption>
+</figure>
+
 
 
 
