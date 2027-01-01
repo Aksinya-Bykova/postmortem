@@ -149,6 +149,12 @@ Full batch, stochastic, Mini-Batch
 | $1$ | $0$ | $1$ |
 | $1$ | $1$ | $0$ |
 
+<figure>
+  <img
+    src="{{ '/assets/image_c9806bf2.jpg' | relative_url }}"
+  >
+</figure>
+
 
 
 # Устройство нейросети
