@@ -107,6 +107,12 @@ Hidden: почему она? Метод максимального правдо�
 
 Note: данные не всегда линейно разделимы (!)
 
+<figure>
+  <img
+    src="{{ '/assets/graph.png' | relative_url }}"
+  >
+</figure>
+
 # Gradient Descent
 Теперь обсудим, как именно происходит обучение. Напомню, что такое градиентный спуск.
 Full batch, stochastic, Mini-Batch
