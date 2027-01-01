@@ -175,23 +175,51 @@ $$
 
 </details>
 
-Применяем к логистической регрессии (и получаем красивую формулу)
+## Применяем к логистической регрессии (и получаем красивую формулу)
 
-Запишем нашу модель и функцию потерь для выборки из \(N\) объектов:
-\(y^{(n)}=\sigma (a^{(n)}),\quad \text{где }a^{(n)}=\mathbf{w}^{T}\mathbf{x}^{(n)}\)
-\(\mathcal{L}(w)=-\sum _{n=1}^{N}\left[t^{(n)}\ln y^{(n)}+(1-t^{(n)})\ln (1-y^{(n)})\right]\rightarrow \min _{w}\)
-Чтобы найти градиент \(\frac{\partial \mathcal{L}}{\partial w}\), раскладываем производную по правилу цепочки (chain rule) для каждого объекта:
-\(\frac{\partial \mathcal{L}}{\partial w}=\sum _{n=1}^{N}\frac{\partial \mathcal{L}}{\partial y^{(n)}}\cdot \frac{\partial y^{(n)}}{\partial a^{(n)}}\cdot \frac{\partial a^{(n)}}{\partial w}\)
+Запишем нашу модель и функцию потерь для выборки из $N$ объектов:
+
+$$
+y^{(n)}=\sigma (a^{(n)}),\quad \text{где }a^{(n)}=\mathbf{w}^{T}\mathbf{x}^{(n)}
+$$
+
+$$
+\mathcal{L}(w)=-\sum _{n=1}^{N}\left[t^{(n)}\ln y^{(n)}+(1-t^{(n)})\ln (1-y^{(n)})\right]\rightarrow \min _{w}
+$$
+
+Чтобы найти градиент $\frac{\partial \mathcal{L}}{\partial w}$, раскладываем производную по правилу цепочки (chain rule) для каждого объекта:
+
+$$
+\frac{\partial \mathcal{L}}{\partial w}=\sum _{n=1}^{N}\frac{\partial \mathcal{L}}{\partial y^{(n)}}\cdot \frac{\partial y^{(n)}}{\partial a^{(n)}}\cdot \frac{\partial a^{(n)}}{\partial w}
+$$
+
 Считаем каждый кусочек по очереди:
+
 1. Производная функции потерь по выходу модели:
-\(\frac{\partial \mathcal{L}}{\partial y^{(n)}}=-\frac{t^{(n)}}{y^{(n)}}+\frac{1-t^{(n)}}{1-y^{(n)}}=\frac{y^{(n)}-t^{(n)}}{y^{(n)}(1-y^{(n)})}\)
+
+$$
+\frac{\partial \mathcal{L}}{\partial y^{(n)}}=-\frac{t^{(n)}}{y^{(n)}}+\frac{1-t^{(n)}}{1-y^{(n)}}=\frac{y^{(n)}-t^{(n)}}{y^{(n)}(1-y^{(n)})}
+$$
+
 2. Производная сигмоиды (одно из главных её удобств — она выражается через саму себя):
-\(\frac{\partial y^{(n)}}{\partial a^{(n)}}=\sigma (a^{(n)})\bigl(1-\sigma (a^{(n)})\bigr)=y^{(n)}(1-y^{(n)})\)
+
+$$
+\frac{\partial y^{(n)}}{\partial a^{(n)}}=\sigma (a^{(n)})\bigl(1-\sigma (a^{(n)})\bigr)=y^{(n)}(1-y^{(n)})
+$$
+
 3. Производная линейной части по весам:
-\(\frac{\partial a^{(n)}}{\partial w}=\mathbf{x}^{(n)}\)
+
+$$
+\frac{\partial a^{(n)}}{\partial w}=\mathbf{x}^{(n)}
+$$
+
 Теперь перемножаем все три части — знаменатель первой дроби и производная сигмоиды идеально сокращаются:
-\(\frac{\partial \mathcal{L}}{\partial w}=\sum _{n=1}^{N}\frac{y^{(n)}-t^{(n)}}{\cancel{y^{(n)}(1-y^{(n)})}}\cdot \cancel{y^{(n)}(1-y^{(n)})}\cdot \mathbf{x}^{(n)}=\sum _{n=1}^{N}\bigl(y^{(n)}-t^{(n)}\bigr)\mathbf{x}^{(n)}\)
-В итоге сложная формула с логарифмами и экспонентами схлопывается в элементарное выражение: градиент равен просто разнице между предсказанием модели и правильным ответом \((y^{(n)} - t^{(n)})\), умноженной на вектор признаков \(\mathbf{x}^{(n)}\).
+
+$$
+\frac{\partial \mathcal{L}}{\partial w}=\sum _{n=1}^{N}\frac{y^{(n)}-t^{(n)}}{\cancel{y^{(n)}(1-y^{(n)})}}\cdot \cancel{y^{(n)}(1-y^{(n)})}\cdot \mathbf{x}^{(n)}=\sum _{n=1}^{N}\bigl(y^{(n)}-t^{(n)}\bigr)\mathbf{x}^{(n)}
+$$
+
+В итоге сложная формула с логарифмами и экспонентами схлопывается в элементарное выражение: градиент равен просто разнице между предсказанием модели и правильным ответом $(y^{(n)} - t^{(n)})$, умноженной на вектор признаков $\mathbf{x}^{(n)}$.
 
 
 # XOR problem
