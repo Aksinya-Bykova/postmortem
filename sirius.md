@@ -637,3 +637,8 @@ $$
 Поговорим более конкретно о проблемах с агентами. Предлагаю вместе подумать, как сделать агента безопасным. Проблема кнопки выключения и т д
 
 # Интерпретируемость
+
+# Идеи для ресерча в будущих проектах
+* AI Village
+* J Lens: [статья](https://arxiv.org/html/2611.33304v1)
+* Representation Geometry and Alignment in Neural Nets: [lecture](https://www.youtube.com/live/D9AQ0Nw50RM?si=Vbr39KU8nzxDHrM-&t=13429)
