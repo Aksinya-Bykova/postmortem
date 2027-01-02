@@ -414,6 +414,8 @@ $$
 \theta^{(t)} = \theta^{(t-1)} - \eta \cdot \frac{2}{n} X^T \bigl(X\theta^{(t-1)} - y\bigr)
 $$
 
+Хорошо про градиентный спуск объясняет Евгений Соколов: [ФКН ВШЭ, Основы машинного обучения, лекция 6](https://youtu.be/EXG0lrN5s1M?si=YEuUbcuF5OCgJS-k)
+
 Метрика
 
 Бенчмарк
