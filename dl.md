@@ -367,6 +367,12 @@ $$
 \frac{\partial \mathcal{L}}{\partial W^{(1)}} = \frac{\partial \mathcal{L}}{\partial y} \cdot \frac{\partial y}{\partial h_2} \cdot \frac{\partial h_2}{\partial h_1} \cdot \frac{\partial h_1}{\partial W^{(1)}}
 $$
 
+<figure>
+  <img
+    src="{{ '/assets/image_da37bc4e.jpg' | relative_url }}"
+  >
+</figure>
+
 # Связь с GPU
 Наконец, можно заметить, что нейрон - это по сути аффинное преобразование. То самое, которое используют в 3D-графике! Математически нейрон и поворот/перенос/зеркальная симметрия/растяжение/etc. - это одно и то же.
 
