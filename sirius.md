@@ -645,9 +645,4 @@ $$
 
 # Интерпретируемость
 
-# Идеи для ресерча в будущих проектах
-* AI Village
-* J Lens: [статья](https://arxiv.org/html/2611.33304v1)
-* Representation Geometry and Alignment in Neural Nets: [lecture](https://www.youtube.com/live/D9AQ0Nw50RM?si=Vbr39KU8nzxDHrM-&t=13429), https://web.stanford.edu/class/cs231a/course_notes/07-representation-learning.pdf, https://www.iro.umontreal.ca/~bengioy/talks/deep-learning-tutorial-2012.html, https://www.deeplearningbook.org/contents/representation.html, https://proceedings.mlr.press/v27/bengio12a/bengio12a.pdf
-https://clarelyle.com/posts/2026-09-07-continual.html
 
