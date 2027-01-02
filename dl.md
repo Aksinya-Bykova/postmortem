@@ -364,7 +364,16 @@ $$
 Для этого используем правило цепочки (chain rule). Чтобы добраться от ошибки $\mathcal{L}$ на выходе до весов первого слоя $W^{(1)}$, мы последовательно дифференцируем всю цепочку слоёв с конца в начало:
 
 $$
-\frac{\partial \mathcal{L}}{\partial W^{(1)}} = \frac{\partial \mathcal{L}}{\partial y} \cdot \frac{\partial y}{\partial h_2} \cdot \frac{\partial h_2}{\partial h_1} \cdot \frac{\partial h_1}{\partial W^{(1)}}
+\frac{\partial \mathcal{L}}{\partial W^{(1)}} = \frac{\partial \mathcal{L}}{\partial y} \cdot \frac{\partial y}{\partial h_2} \cdot \left(\frac{\partial h_2}{\partial h_1}\right) \cdot \frac{\partial h_1}{\partial W^{(1)}}
+$$
+
+Распишем выделенный множитель $\frac{\partial h_2}{\partial h_1}$ подробнее:
+
+$$
+\begin{aligned}
+\frac{\partial h_2}{\partial h_1} &= \frac{\partial}{\partial h_1}\Bigl[\sigma\bigl(W^{(2)}h_1 + b^{(2)}\bigr)\Bigr] \\
+&= \sigma'\bigl(W^{(2)}h_1 + b^{(2)}\bigr) \cdot W^{(2)}
+\end{aligned}
 $$
 
 <figure>
